@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<!-- AIナビ for 事務職｜単一HTML版。GitHub Pagesでは index.html として配置してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIナビ for 事務職｜AIツール使い分け診断</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --card: #fffdf8;
+      --ink: #24323a;
+      --muted: #66757f;
+      --line: #e6dccd;
+      --accent: #1f8a8a;
+      --accent-dark: #126b6b;
+      --accent-soft: #dff3ef;
+      --peach: #f4c7a1;
+      --shadow: 0 14px 36px rgba(80, 63, 43, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(31, 138, 138, 0.12), transparent 34rem),
+        radial-gradient(circle at top right, rgba(244, 199, 161, 0.23), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.hero {
+      padding: 58px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 14px;
+      border: 1px solid rgba(31, 138, 138, 0.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.58);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 18px auto 16px;
+      max-width: 780px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(16px, 1.85vw, 18px);
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 9px 18px rgba(31,138,138,.18);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-dark);
+      box-shadow: 0 12px 24px rgba(31,138,138,.22);
+    }
+
+    .btn.secondary {
+      background: #fffaf2;
+      color: var(--accent-dark);
+      border: 1px solid rgba(31,138,138,.22);
+      box-shadow: none;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 40px);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+
+    .section-note {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 8px 0 0;
+    }
+
+    .target-grid,
+    .route-grid,
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mini-card,
+    .notice-card {
+      background: rgba(255,253,248,.84);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(80,63,43,.07);
+    }
+
+    .mini-card strong,
+    .notice-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+      font-size: 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .chip {
+      border: 1px solid rgba(31,138,138,.26);
+      background: rgba(255,255,255,.58);
+      color: var(--accent-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .tool-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      min-height: 42px;
+    }
+
+    .tool-name {
+      font-size: 22px;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .level {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 34px;
+      align-content: flex-start;
+    }
+
+    .tag {
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: #f4eadc;
+      color: #6d5a42;
+      font-weight: 800;
+    }
+
+    .desc {
+      margin: 0;
+      color: #3d4c53;
+      line-height: 1.75;
+      min-height: 112px;
+    }
+
+    .scores {
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #fbf5eb;
+      border: 1px solid #eee1d0;
+      font-size: 14px;
+      min-height: 176px;
+      align-content: start;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .dots {
+      letter-spacing: 2px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .caution {
+      margin: 0;
+      padding: 12px 14px;
+      background: #fff7ed;
+      border-left: 4px solid var(--peach);
+      border-radius: 14px;
+      color: #72543c;
+      font-size: 14px;
+      min-height: 78px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .tool-link {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      text-decoration: none;
+      border: 1px solid rgba(31,138,138,.26);
+      color: var(--accent-dark);
+      background: white;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-weight: 900;
+    }
+
+    .tool-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .quiz {
+      background: linear-gradient(135deg, rgba(255,253,248,.98), rgba(234,248,245,.98));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: var(--shadow);
+    }
+
+    .question {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .question:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .question h3 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option {
+      text-align: left;
+      padding: 13px 14px;
+      background: white;
+      border: 1px solid #d8e8e5;
+      border-radius: 16px;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .option.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .result {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 22px;
+      background: #fffaf2;
+      border: 1px solid #eadfcd;
+    }
+
+    .result.show { display: block; }
+
+    .result-title {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .recommend {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .recommend span {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .recommend strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .footnote {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .tools-grid,
+      .target-grid,
+      .route-grid,
+      .notice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 22px, 1120px);
+      }
+
+      header.hero {
+        padding-top: 40px;
+      }
+
+      h1 {
+        font-size: clamp(32px, 9vw, 42px);
+        max-width: 100%;
+      }
+
+      .tools-grid,
+      .target-grid,
+      .route-grid,
+      .notice-grid,
+      .options,
+      .recommend-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .desc {
+        min-height: unset;
+      }
+
+      .tool-top {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">事務職向けAIナビ</div>
+      <h1>「で、どのAIを使えばいいの？」を3問で整理します。</h1>
+      <p class="lead">文章整理、Excel/CSV、資料作成、調査、資料読み込み、Web化。事務職の作業に合わせて、AIツールの使い分けを整理する診断サイトです。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#quiz">3問診断をする</a>
+        <a class="btn secondary" href="#tools">ツール早見表を見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>こんな人に向いています</h2>
+            <p class="section-note">「AIが多すぎて選べない」を、仕事の場面ごとに分けて考えるためのページです。</p>
+          </div>
+        </div>
+        <div class="target-grid">
+          <div class="mini-card"><strong>日々の事務作業を軽くしたい</strong>メール、文章、表の確認、説明資料づくりなど、毎日の小さな負担を減らしたい人向け。</div>
+          <div class="mini-card"><strong>ExcelやCSVを扱うことが多い</strong>データの整形、突合、チェック、簡易ツール化の入口を探したい人向け。</div>
+          <div class="mini-card"><strong>資料や情報を整理したい</strong>PDF、マニュアル、議事録、調査結果を読みやすくまとめたい人向け。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>AIツール早見表</h2>
+            <p class="section-note">タグで絞り込めます。●が多いほど、その用途に向いている目安です。</p>
+          </div>
+        </div>
+        <div class="filter-bar" id="filters"></div>
+        <div class="tools-grid" id="toolGrid"></div>
+        <p class="footnote">※公式サイトが開けない場合は、ツール名で検索してください。会社利用では、必ず社内ルール・契約条件・情報管理の扱いを確認してください。</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <div class="quiz">
+          <div class="section-head">
+            <div>
+              <h2>3問診断</h2>
+              <p class="section-note">ざっくり答えるだけで、メインおすすめと補助おすすめを出します。</p>
+            </div>
+          </div>
+
+          <div class="question" data-question="work">
+            <h3>Q1. いま一番ラクにしたい作業は？</h3>
+            <div class="options">
+              <button class="option" data-value="writing">文章・メール・説明文を整えたい</button>
+              <button class="option" data-value="data">Excel/CSVや一覧表を扱いたい</button>
+              <button class="option" data-value="slides">資料・スライドを作りたい</button>
+              <button class="option" data-value="research">調査や情報整理をしたい</button>
+              <button class="option" data-value="docs">PDFやマニュアルを読み込みたい</button>
+              <button class="option" data-value="web">Webページや業務ツールを作りたい</button>
+            </div>
+          </div>
+
+          <div class="question" data-question="source">
+            <h3>Q2. 扱う情報はどれに近い？</h3>
+            <div class="options">
+              <button class="option" data-value="rough">自分のメモやラフ案</button>
+              <button class="option" data-value="office">Office文書・メール・会議</button>
+              <button class="option" data-value="public">Web上の公開情報</button>
+              <button class="option" data-value="files">PDF・資料・マニュアル</button>
+              <button class="option" data-value="csv">表データ・CSV・Excel</button>
+              <button class="option" data-value="code">HTMLやコード</button>
+            </div>
+          </div>
+
+          <div class="question" data-question="output">
+            <h3>Q3. 欲しいアウトプットは？</h3>
+            <div class="options">
+              <button class="option" data-value="summary">要約・整理</button>
+              <button class="option" data-value="text">自然な文章</button>
+              <button class="option" data-value="deck">見栄えのよい資料</button>
+              <button class="option" data-value="report">調査レポート</button>
+              <button class="option" data-value="automation">自動化・ツール化</button>
+              <button class="option" data-value="prototype">Webページの試作</button>
+            </div>
+          </div>
+
+          <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="diagnoseBtn">診断結果を見る</button>
+            <button class="btn secondary" id="resetBtn">選び直す</button>
+          </div>
+
+          <div class="result" id="resultBox">
+            <h3 class="result-title" id="resultTitle"></h3>
+            <p id="resultLead"></p>
+            <div class="recommend-grid">
+              <div class="recommend">
+                <span>メインおすすめ</span>
+                <strong id="mainTool"></strong>
+                <p id="mainReason"></p>
+              </div>
+              <div class="recommend">
+                <span>補助おすすめ</span>
+                <strong id="subTool"></strong>
+                <p id="subReason"></p>
+              </div>
+            </div>
+            <p class="footnote">診断結果は目安です。機密情報や個人情報を扱う場合は、必ず会社の利用ルールに従ってください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>迷ったときの最短ルート</h2>
+            <p class="section-note">まずはこの使い分けから始めると迷いにくいです。</p>
+          </div>
+        </div>
+        <div class="route-grid">
+          <div class="mini-card"><strong>文章・壁打ち</strong>まずは ChatGPT または Claude。言い換え、説明文、メール、構成整理に使いやすいです。</div>
+          <div class="mini-card"><strong>Office業務</strong>会社で使えるなら Microsoft Copilot。Outlook、Teams、PowerPointまわりと相性がよいです。</div>
+          <div class="mini-card"><strong>資料読み込み</strong>PDFやマニュアルを読み込むなら NotebookLM。資料に基づく整理・質問に向いています。</div>
+          <div class="mini-card"><strong>見た目の試作</strong>Webページや資料の雰囲気を作るなら Claude Design。見せ方のたたき台に向いています。</div>
+          <div class="mini-card"><strong>Web公開・コード修正</strong>HTML化、診断ロジック、GitHub Pages向けの整理は Codex が向いています。</div>
+          <div class="mini-card"><strong>手元のファイル改善</strong>アプリやローカルのコードを育てるなら Claude Code。環境構築には少し慣れが必要です。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>使う前の注意点</h2>
+            <p class="section-note">便利さより先に、情報の扱いと会社ルールを確認しておくと安心です。</p>
+          </div>
+        </div>
+        <div class="notice-grid">
+          <div class="notice-card"><strong>社外秘・個人情報は慎重に</strong>契約情報、顧客情報、社員情報などは、会社のAI利用ルールを確認してから扱いましょう。</div>
+          <div class="notice-card"><strong>出典や正確性は確認する</strong>AIの回答は間違うことがあります。調査結果や法律・料金・仕様は公式情報で確認が必要です。</div>
+          <div class="notice-card"><strong>最初は小さく試す</strong>いきなり業務本番に使わず、下書き、要約、整理、試作から始めると失敗しにくいです。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">AIナビ for 事務職｜AIツール使い分け診断</div>
+  </footer>
+
+  <script>
+    const tools = [
+      {
+        name: "ChatGPT",
+        level: "初心者OK",
+        tags: ["文章・相談", "Office・事務作業", "汎用"],
+        desc: "文章作成、要約、相談、業務の整理に使いやすい汎用AI。最初の壁打ち相手として扱いやすいです。",
+        scores: { "初心者": 5, "仕事": 5, "資料": 3, "開発": 3, "調査": 3 },
+        caution: "機密情報や個人情報は入力前に会社ルールを確認。",
+        url: "https://chatgpt.com/"
+      },
+      {
+        name: "Codex",
+        level: "制作向け",
+        tags: ["Web・開発", "自動化", "コード"],
+        desc: "HTMLやJavaScriptの整理、診断ロジック、CSV処理など、動くものに仕上げる作業に向いています。",
+        scores: { "初心者": 2, "仕事": 4, "資料": 1, "開発": 5, "調査": 1 },
+        caution: "作り替えられすぎないよう、条件は細かく指定するのが安全。",
+        url: "https://chatgpt.com/codex"
+      },
+      {
+        name: "Claude",
+        level: "文章に強い",
+        tags: ["文章・相談", "長文整理", "設計相談"],
+        desc: "長文の整理、自然な文章、構成案づくりに強いAI。説明資料や文面の下書きにも使いやすいです。",
+        scores: { "初心者": 4, "仕事": 5, "資料": 4, "開発": 3, "調査": 2 },
+        caution: "最新情報や正確な事実確認は公式情報と照合が必要。",
+        url: "https://claude.ai/"
+      },
+      {
+        name: "Claude Design",
+        level: "見た目作り",
+        tags: ["デザイン", "資料・スライド", "プロトタイプ"],
+        desc: "LP、スライド、比較ページなどの見た目を試作しやすい機能。完成イメージを早く作れます。",
+        scores: { "初心者": 4, "仕事": 4, "資料": 5, "開発": 2, "調査": 1 },
+        caution: "利用枠や書き出し方法に注意。完成HTMLは別途確保すると安心。",
+        url: "https://claude.ai/design"
+      },
+      {
+        name: "Claude Code",
+        level: "開発向け",
+        tags: ["Web・開発", "業務ツール", "ファイル修正"],
+        desc: "手元のコードやファイルを改善しながら、業務ツールを育てる用途に向いた開発支援AIです。",
+        scores: { "初心者": 2, "仕事": 4, "資料": 1, "開発": 5, "調査": 1 },
+        caution: "PC環境やコマンド操作に少し慣れが必要。",
+        url: "https://claude.ai/code"
+      },
+      {
+        name: "Microsoft Copilot",
+        level: "会社員向け",
+        tags: ["Office・事務作業", "会議要約", "メール"],
+        desc: "Word、Excel、PowerPoint、Outlook、Teamsなど、Microsoft 365内の作業と相性がよいAIです。",
+        scores: { "初心者": 4, "仕事": 5, "資料": 4, "開発": 1, "調査": 2 },
+        caution: "会社契約や管理者設定により使える範囲が変わります。",
+        url: "https://copilot.microsoft.com/"
+      },
+      {
+        name: "Gemini",
+        level: "Google連携",
+        tags: ["調査・情報整理", "Google連携", "汎用"],
+        desc: "Google系サービスと相性がよいAI。検索、文章作成、情報整理の入口として使いやすいです。",
+        scores: { "初心者": 4, "仕事": 4, "資料": 3, "開発": 2, "調査": 4 },
+        caution: "サービス連携や利用条件はアカウント設定に左右されます。",
+        url: "https://gemini.google.com/"
+      },
+      {
+        name: "NotebookLM",
+        level: "資料読み込み",
+        tags: ["資料読み込み", "要約", "知識整理"],
+        desc: "PDF、資料、Webページ、メモなどを読み込ませ、内容の要約・整理・質問回答に使えます。",
+        scores: { "初心者": 4, "仕事": 4, "資料": 3, "開発": 1, "調査": 5 },
+        caution: "読み込ませる資料に社外秘や個人情報がないか確認しましょう。",
+        url: "https://notebooklm.google/"
+      },
+      {
+        name: "Genspark",
+        level: "調査・資料",
+        tags: ["調査・情報整理", "資料・スライド", "情報収集"],
+        desc: "調査、情報収集、資料化に向いたAI。比較資料やスライドのたたき台作成にも使いやすいです。",
+        scores: { "初心者": 4, "仕事": 4, "資料": 5, "開発": 1, "調査": 5 },
+        caution: "引用元や最新性は必ず確認すると安心です。",
+        url: "https://www.genspark.ai/"
+      },
+      {
+        name: "Manus",
+        level: "上級者向け",
+        tags: ["上級者向け", "自律作業", "調査〜制作"],
+        desc: "目的を伝えると、調査から資料化まで一連の作業を任せやすい自律型AIです。",
+        scores: { "初心者": 2, "仕事": 4, "資料": 4, "開発": 3, "調査": 4 },
+        caution: "任せる範囲が広い分、成果物の確認と指示の具体化が重要です。",
+        url: "https://manus.im/"
+      },
+      {
+        name: "Canva",
+        level: "デザイン",
+        tags: ["デザイン", "資料・スライド", "SNS画像"],
+        desc: "テンプレートが豊富で、初心者でもスライドや画像をきれいに作りやすいデザインツールです。",
+        scores: { "初心者": 5, "仕事": 4, "資料": 5, "開発": 1, "調査": 1 },
+        caution: "細かい業務ロジックや自動化は別ツールとの併用が向いています。",
+        url: "https://www.canva.com/"
+      }
+    ];
+
+    const allFilters = ["すべて", "文章・相談", "資料・スライド", "調査・情報整理", "Office・事務作業", "デザイン", "Web・開発", "上級者向け", "資料読み込み"];
+    let currentFilter = "すべて";
+
+    const filterBox = document.getElementById("filters");
+    const grid = document.getElementById("toolGrid");
+
+    function dots(n) {
+      return "●".repeat(n) + "○".repeat(5 - n);
+    }
+
+    function renderFilters() {
+      filterBox.innerHTML = "";
+      allFilters.forEach(filter => {
+        const button = document.createElement("button");
+        button.className = "chip" + (filter === currentFilter ? " active" : "");
+        button.textContent = filter;
+        button.addEventListener("click", () => {
+          currentFilter = filter;
+          renderFilters();
+          renderTools();
+        });
+        filterBox.appendChild(button);
+      });
+    }
+
+    function renderTools() {
+      const shown = currentFilter === "すべて"
+        ? tools
+        : tools.filter(tool => tool.tags.includes(currentFilter));
+
+      grid.innerHTML = shown.map(tool => `
+        <article class="tool-card">
+          <div class="tool-top">
+            <h3 class="tool-name">${tool.name}</h3>
+            <span class="level">${tool.level}</span>
+          </div>
+          <div class="tags">
+            ${tool.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+          </div>
+          <p class="desc">${tool.desc}</p>
+          <div class="scores" aria-label="${tool.name}の得意分野">
+            ${Object.entries(tool.scores).map(([label, value]) => `
+              <div class="score-row"><span>${label}</span><span class="dots">${dots(value)}</span></div>
+            `).join("")}
+          </div>
+          <p class="caution">注意：${tool.caution}</p>
+          <a class="tool-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">公式サイトを開く →</a>
+        </article>
+      `).join("");
+    }
+
+    const answers = {};
+    document.querySelectorAll(".option").forEach(button => {
+      button.addEventListener("click", () => {
+        const question = button.closest(".question").dataset.question;
+        answers[question] = button.dataset.value;
+        button.closest(".options").querySelectorAll(".option").forEach(opt => opt.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+    });
+
+    const resultPatterns = {
+      data: {
+        title: "Excel/CSVデータ業務に向いたAIセット",
+        lead: "表データの整理やチェックを進めたい場合の組み合わせです。",
+        main: "ChatGPT",
+        mainReason: "質問しながら進められ、事務業務を幅広くカバーしやすいため。",
+        sub: "Codex",
+        subReason: "HTML、JavaScript、CSV処理など、動く形に整える作業に向いているため。"
+      },
+      slides: {
+        title: "資料・スライド作成に向いたAIセット",
+        lead: "構成案から見た目づくりまで進めたい場合の組み合わせです。",
+        main: "Canva",
+        mainReason: "テンプレートを使って、見た目の整った資料を短時間で作りやすいため。",
+        sub: "Claude",
+        subReason: "構成案、文章整理、説明文の下書きに強いため。"
+      },
+      research: {
+        title: "調査・情報整理に向いたAIセット",
+        lead: "公開情報を集め、比較やレポートにまとめたい場合の組み合わせです。",
+        main: "Genspark",
+        mainReason: "情報収集から資料化まで進めやすく、調査系の入口として使いやすいため。",
+        sub: "Gemini",
+        subReason: "Google系サービスや検索との相性がよく、情報確認の補助に向いているため。"
+      },
+      docs: {
+        title: "資料読み込み・知識整理に向いたAIセット",
+        lead: "PDF、マニュアル、Webページをもとに整理したい場合の組み合わせです。",
+        main: "NotebookLM",
+        mainReason: "読み込ませた資料に基づいて、要約や質問回答をしやすいため。",
+        sub: "Claude",
+        subReason: "長文整理や自然な説明文づくりに強く、まとめ直しに向いているため。"
+      },
+      web: {
+        title: "Webページ・業務ツール作成に向いたAIセット",
+        lead: "見た目の試作から、動くHTMLへの仕上げまで進めたい場合の組み合わせです。",
+        main: "Claude Design",
+        mainReason: "カード型ページやLPなど、完成イメージを早く作りやすいため。",
+        sub: "Codex",
+        subReason: "HTML/CSS/JavaScriptの整理や診断ロジックの実装に向いているため。"
+      },
+      writing: {
+        title: "文章・メール・説明文に向いたAIセット",
+        lead: "自然な文章や業務文面を整えたい場合の組み合わせです。",
+        main: "ChatGPT",
+        mainReason: "相談しながら文章を整えやすく、短い文面から長めの説明まで幅広く使えるため。",
+        sub: "Claude",
+        subReason: "長文整理や自然な表現づくりに強く、読みやすい文章に仕上げやすいため。"
+      }
+    };
+
+    function chooseResult() {
+      const work = answers.work;
+      const source = answers.source;
+      const output = answers.output;
+
+      if (!work || !source || !output) {
+        return null;
+      }
+
+      if (source === "office") {
+        return {
+          title: "Office事務作業に向いたAIセット",
+          lead: "メール、会議、Office文書を中心に効率化したい場合の組み合わせです。",
+          main: "Microsoft Copilot",
+          mainReason: "Outlook、Teams、PowerPointなど、Microsoft 365内の作業と相性がよいため。",
+          sub: "ChatGPT",
+          subReason: "文面の壁打ちや説明文の言い換えを、会話しながら進めやすいため。"
+        };
+      }
+
+      if (source === "files" || work === "docs") {
+        return resultPatterns.docs;
+      }
+
+      if (source === "code" || output === "prototype" || output === "automation") {
+        return resultPatterns.web;
+      }
+
+      return resultPatterns[work] || resultPatterns.writing;
+    }
+
+    document.getElementById("diagnoseBtn").addEventListener("click", () => {
+      const result = chooseResult();
+      const box = document.getElementById("resultBox");
+
+      if (!result) {
+        box.classList.add("show");
+        document.getElementById("resultTitle").textContent = "まだ回答が足りません";
+        document.getElementById("resultLead").textContent = "Q1〜Q3をそれぞれ1つずつ選んでから、もう一度診断してください。";
+        document.getElementById("mainTool").textContent = "未選択";
+        document.getElementById("mainReason").textContent = "3問すべてに回答すると、おすすめが表示されます。";
+        document.getElementById("subTool").textContent = "未選択";
+        document.getElementById("subReason").textContent = "回答後に補助おすすめも表示されます。";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      document.getElementById("resultTitle").textContent = result.title;
+      document.getElementById("resultLead").textContent = result.lead;
+      document.getElementById("mainTool").textContent = result.main;
+      document.getElementById("mainReason").textContent = result.mainReason;
+      document.getElementById("subTool").textContent = result.sub;
+      document.getElementById("subReason").textContent = result.subReason;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      Object.keys(answers).forEach(key => delete answers[key]);
+      document.querySelectorAll(".option").forEach(opt => opt.classList.remove("selected"));
+      document.getElementById("resultBox").classList.remove("show");
+    });
+
+    renderFilters();
+    renderTools();
+  </script>
+</body>
+</html>
